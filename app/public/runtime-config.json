@@ -1,0 +1,11 @@
+{
+  "_comment": "Edited by the installer (or by hand) at deploy time. Never rebuilt into the JS bundle, so upgrading the app never overwrites your site-specific settings.",
+
+  "allskyWebsiteBase": "/allsky",
+  "manifestUrl": "data/manifest.json",
+  "statusUrl": "/config/status.json",
+
+  "_allskyWebsiteBase": "Where Allsky's own built-in 'local Website' is served from on this same lighttpd instance. That's where configuration.json, image.jpg, keograms/, startrails/, videos/ live. Leave as '/allsky' unless you changed Allsky's install location.",
+  "_manifestUrl": "Path (relative to this app, or absolute) to the JSON manifest produced by scripts/generate-manifest.sh. The installer sets this up on a cron schedule.",
+  "_statusUrl": "Path to Allsky's status.json (camera Running/Stopped/etc), served via the '/config/' lighttpd alias Allsky already defines. Set to '' to hide the live status chip."
+}

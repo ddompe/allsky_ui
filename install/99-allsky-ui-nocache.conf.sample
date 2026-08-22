@@ -1,0 +1,22 @@
+# Optional lighttpd drop-in for allsky_ui.
+#
+# Allsky's own lighttpd.conf (config_repo/lighttpd.conf.repo upstream)
+# already includes /etc/lighttpd/conf-enabled/*.conf, and caches most
+# static files aggressively (Cache-Control: max-age=31536001, immutable)
+# to avoid needing cache-busting query strings. That's fine for allsky_ui's
+# fingerprinted JS/CSS bundles (their filenames change on every build) but
+# NOT fine for index.html itself, which keeps the same filename across
+# updates — without this, browsers may keep serving a stale index.html
+# referencing assets from a previous release until their cache expires.
+#
+# To install:
+#   sudo cp install/99-allsky-ui-nocache.conf.sample /etc/lighttpd/conf-available/99-allsky-ui-nocache.conf
+#   sudo lighttpd-enable-mod 99-allsky-ui-nocache   # or: sudo ln -s ../conf-available/99-allsky-ui-nocache.conf /etc/lighttpd/conf-enabled/
+#   sudo systemctl reload lighttpd
+#
+# Adjust the path below if you installed allsky_ui somewhere other than
+# the default <ALLSKY_HOME>/html/allsky_ui.
+
+$HTTP["url"] =~ "^/allsky_ui/(index\.html)?$" {
+	setenv.add-response-header += ( "Cache-Control" => "no-cache, proxy-revalidate" )
+}

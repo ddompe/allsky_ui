@@ -1,0 +1,47 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - name: Build app
+        working-directory: app
+        run: |
+          npm ci
+          npm run build
+
+      - name: Package release tarball
+        run: |
+          set -euo pipefail
+          STAGE="$(mktemp -d)"
+          # Built site at the tarball root...
+          cp -r app/dist/. "${STAGE}/"
+          # ...minus dev-only fixtures (app/public/allsky, app/public/data)
+          # that must never overwrite a real Allsky site or manifest...
+          rm -rf "${STAGE}/allsky" "${STAGE}/data"
+          # ...plus everything install.sh and cron need at runtime.
+          cp -r scripts "${STAGE}/scripts"
+          cp allsky_ui.conf.sample "${STAGE}/allsky_ui.conf.sample"
+          tar -czf allsky_ui.tar.gz -C "${STAGE}" .
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: allsky_ui.tar.gz
+          generate_release_notes: true
