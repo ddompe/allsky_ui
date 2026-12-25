@@ -1,63 +1,56 @@
-# allsky_ui
+# The sky over Escazú
 
-A modern, self-hosted public viewer for [Allsky](https://github.com/AllskyTeam/allsky) camera installs — a dark, astrophotography-inspired frontend that reads the same `configuration.json` Allsky's built-in "local Website" already uses, so there's no separate configuration step for existing installs.
+A web page for an [Allsky](https://github.com/AllskyTeam/allsky) camera. It sits beside Allsky's own website and only reads the files Allsky writes, so the camera never notices it.
 
-Built with Vue 3 + Vuetify, shipped as a plain static site (no PHP, no Node.js required on the Pi). Runs alongside your existing `/allsky` site — install it into its own subdirectory and both are reachable at the same time.
+- The live picture inside a compass ring that marks the horizon, with the Sun, Moon and planets on it
+- Constellations and star names drawn where the camera sees them
+- The last 24 hours, to drag through or play
+- Tonight's darkness, Moon and planets
+- A timelapse, keogram and startrails for every day Allsky keeps
+- Streaks found in the night pictures: meteors, satellites and planes
+- A red light mode for eyes that are used to the dark
+- Any sensor shape: a wide picture sits inside the ring, a square one is shown round with the ring close around it
 
-## Install (on your Pi)
+## Install
 
-Requires an existing Allsky install with its local Website enabled and configured (Settings → "Use Local Website" in the Allsky WebUI).
+On the Pi, as the user that runs Allsky:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/ddompe/allsky_ui/main/install/install.sh -o install.sh
-chmod +x install.sh
-./install.sh
+git clone https://github.com/ddompe/allsky_ui.git ~/allsky_ui
+~/allsky_ui/install.sh
 ```
 
-By default this installs into `~/allsky/html/allsky_ui` — a subdirectory of the same lighttpd document root Allsky already serves — so **no lighttpd configuration changes are needed**. The site is reachable at `http://<your-pi>/allsky_ui/` once it finishes.
+The page is then at `http://<pi>/allsky_ui/`. To update, run `git pull` in that folder and `install.sh` again. `install.sh --uninstall` removes everything it added. An Allsky upgrade replaces its web folder, so run `install.sh` again after one.
 
-Useful options (see `./install.sh --help`):
+It needs `python3-pil` and `rsync`. The streak search uses Allsky's own Python, which has OpenCV.
 
-| Option | Default | What it's for |
+## What runs
+
+| File | When | What it does |
 | --- | --- | --- |
-| `--allsky-home PATH` | `~/allsky` | Where Allsky itself is installed |
-| `--install-dir PATH` | `<allsky-home>/html/allsky_ui` | Where to deploy allsky_ui |
-| `--website-base PATH` | `/allsky` | Public URL path of Allsky's local Website |
-| `--release TAG` | latest | Pin a specific allsky_ui release |
+| `bin/update.py` | every minute | writes `data/status.json`, the frames and strip of the last 24 hours, and small versions of each day's pictures |
+| `bin/meteors.py` | every 10 minutes | compares new night pictures with their neighbours and keeps the ones with a streak |
+| `site/` | in the browser | the page: `sky.js` works out positions, `page.js` draws |
 
-Run the same command again any time to upgrade (`install/update.sh` is an alias for this). To remove it, run `install/uninstall.sh`.
+Everything under `site/` is public, `data/` included. `update.py` publishes a short list of camera readings and nothing else from Allsky's settings.
 
-## How it works
+## Make it yours
 
-Allsky's own nightly jobs (`endOfNight.sh` → `generateForDay.sh` → `upload.sh --local-web`) already drop dated files into `html/allsky/keograms/`, `startrails/`, and `videos/`, plus `configuration.json` and the live `image.jpg`. allsky_ui reads all of that directly:
+`site/site.js` holds the place, time zone, lens, photographs and links. The titles and texts are in `site/index.html`.
 
-- **Live view** — polls `image.jpg` (or whatever `config.imageName` in `configuration.json` points to) on the interval Allsky's own config specifies.
-- **Archive galleries** — a small cron-driven script, [`scripts/generate-manifest.sh`](scripts/generate-manifest.sh), scans the keograms/startrails/videos directories, generates thumbnails with ImageMagick/ffmpeg (both already installed as Allsky dependencies), and writes `data/manifest.json`. The frontend fetches that manifest — no PHP involved.
-- **Site info** (title, location, camera, lens, owner, …) — read straight out of `configuration.json`, same schema Allsky's own website uses.
+The lens numbers say where each direction in the sky lands in the picture. They were fitted to named stars and are good to about two pixels. If Allsky's flip setting or the picture size changes, the page adapts. With another sensor shape or lens, or after turning the camera, they have to be fitted again. Until then a new shape keeps the ring, with the directions of the old fit, and leaves out the stars. To see how a square sensor would look, open the page with `#square` at the end of its address.
 
-See [`docs/architecture.md`](docs/architecture.md) for the full filesystem layout this relies on.
-
-## Local development
+## Try it on a computer
 
 ```bash
-cd app
-npm install
-npm run dev
+mkdir -p /tmp/allsky
+rsync -rL <pi>:allsky/html/allsky_ui/ /tmp/allsky/allsky_ui/
+rsync -r site/ /tmp/allsky/allsky_ui/
+python3 -m http.server --directory /tmp/allsky
 ```
 
-`app/public/allsky/` and `app/public/data/manifest.json` are fixture data (fake configuration.json, generated starfield images, a couple of tiny test videos) so the dev server has something to render without a real Pi nearby.
+Then open `http://localhost:8000/allsky_ui/index.html`. `node --test` checks the sky positions against a real picture.
 
-To build a release tarball the way CI does:
+## Credits
 
-```bash
-cd app && npm run build
-./install/install.sh --source-dir .. --install-dir /tmp/allsky_ui_test --allsky-home /path/to/a/test/allsky_home
-```
-
-## Status
-
-Early days — live view, keogram/startrails/timelapse galleries with a lightbox, and the manifest generator are working end to end. Not yet built: the constellation/sky overlay Allsky's own website offers, moon-phase/aurora widgets, and a themeable color picker. Contributions welcome — see [`docs/architecture.md`](docs/architecture.md) before diving in.
-
-## License
-
-MIT — see [LICENSE](LICENSE).
+Star positions and constellation figures come from [VirtualSky](https://github.com/slowe/VirtualSky), as shipped with Allsky. Planet positions use JPL's approximate elements. The code is under the MIT licence. The photographs and logo in `site/img` are © Diego Dompe and are not covered by it.

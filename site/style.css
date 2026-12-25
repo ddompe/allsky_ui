@@ -1,0 +1,118 @@
+:root{color-scheme:dark;--bg:#0e0c0b;--panel:#1a1614;--ink:#f3ebe2;--mut:#b3a79b;--tick:#85776b;--acc:#f2652a;--moon:#f4ecdc;--line:rgba(243,235,226,.62);--label:#fbf5ec;--ar:1.7778;
+  --face:"Hanken Grotesk",system-ui,sans-serif;--serif:Newsreader,Georgia,serif}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--face)}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.018em;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(2rem,4vw,3.1rem)}
+img,svg,video{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+strong{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.w{width:min(1160px,100% - 40px);margin-inline:auto}.wide{width:min(1360px,100% - 40px)}
+.sec{padding:clamp(64px,9vw,120px) 0}
+.head{text-align:center;margin-bottom:44px}.head p{color:var(--mut);max-width:36em;margin:14px auto 0}
+
+/* the live picture */
+.hero{position:relative;overflow:hidden;min-height:100svh;display:flex;flex-direction:column;align-items:center}
+.top{position:relative;z-index:3;width:min(1360px,100% - 40px);display:flex;justify-content:space-between;align-items:center;padding-top:16px;min-height:76px}
+.top::before{content:"";position:absolute;inset:0 0 auto;height:130px;background:linear-gradient(var(--bg) 45%,transparent);z-index:-1;pointer-events:none}
+.top img{height:46px;width:auto}
+.top nav{display:flex;gap:24px;font-weight:500}
+.top nav a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}.top nav a:hover{text-decoration:underline}
+.stage{flex:1;display:grid;place-items:center;width:100%;padding:34px 0 40px;background:var(--bg)}
+#sky{position:relative;width:min(60vw,(100svh - 400px)*var(--ar),1240px);min-width:min(86vw,320px)}
+.shot{position:absolute;inset:0;overflow:hidden;background:#000;border-radius:3px;box-shadow:0 0 0 1px rgba(243,235,226,.16),0 0 90px 10px var(--bg);cursor:crosshair}
+.shot img,.shot canvas{position:absolute;inset:0;width:100%;height:100%}
+.shot img{object-fit:cover}.shot img:not([src]){visibility:hidden}
+.dark .shot img{filter:brightness(.78) contrast(1.65) saturate(.75)} /* lifts the stars out of the sky glow */
+.ring{position:absolute;aspect-ratio:1;max-width:none;transform:translate(-50%,-50%);pointer-events:none;overflow:visible}
+.ring .hz{fill:none;stroke:var(--tick);stroke-width:4}
+.ring path{stroke:var(--tick);stroke-width:3.5}.ring .big{stroke:var(--ink);stroke-width:7}.ring .needle{stroke:var(--acc);stroke-width:12;stroke-linecap:round}
+.ring text{text-anchor:middle;dominant-baseline:central;fill:var(--ink);font:500 62px var(--face)}.ring .c2{font-size:36px;fill:var(--mut)}
+.ring .bead{fill:var(--ink)}.ring .Sun{fill:var(--acc)}.ring .Moon{fill:var(--moon)}
+.edge{position:absolute;z-index:2;transform:translate(-50%,-50%) translate(var(--x),var(--y));font:500 16px var(--face);text-shadow:0 0 6px var(--bg),0 0 6px var(--bg);pointer-events:none}
+@media(min-width:761px){.edge.side{display:none}}
+.unfitted [data-k]{display:none}
+.aim{position:absolute;z-index:4;transform:translate(var(--dx),var(--dy));padding:4px 10px;border-radius:3px;background:rgba(14,12,11,.88);font-size:14px;font-weight:500;white-space:nowrap;pointer-events:none;font-variant-numeric:tabular-nums}
+.stage:fullscreen{padding:0;overflow:hidden}.stage:fullscreen #sky{width:min(100vw,100vh*var(--ar))}
+[data-sensor=square] #sky{--s:max(min((100vw - 24px)/1.24,(100svh - 300px)/1.24),min(300px,72vw));width:var(--s);min-width:0;margin:calc(var(--s)*.11) 0;transform:translate(var(--sx),var(--sy))}
+[data-sensor=square] .stage{padding:0}[data-sensor=square] .shot{border-radius:0;box-shadow:none}
+[data-sensor=square] .stage:fullscreen #sky{--s:calc(min(100vw,100vh)/1.26)}
+
+.under{z-index:2;width:min(860px,100% - 40px);padding-bottom:26px;position:relative}
+.under::before{content:"";position:absolute;inset:-20px -30vw 0;background:linear-gradient(transparent,var(--bg) 60px);z-index:-1;pointer-events:none}
+.say{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:4px 22px;text-align:center;margin-bottom:18px}
+.say h1{font-size:clamp(1.9rem,3.4vw,2.7rem)}.say p{color:var(--mut)}
+.sw{display:flex;flex-wrap:wrap;gap:0 20px;justify-content:center;font-weight:500}.sw button{min-height:44px;color:var(--mut)}.sw button:hover{color:var(--ink)}
+.sw [aria-pressed=true]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:.4em}
+
+#timeline{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start}
+.play{width:48px;height:48px;border-radius:50%;border:1px solid var(--tick);display:grid;place-items:center}
+.play svg{width:18px;fill:currentColor}.play:hover{background:var(--ink);color:var(--bg)}
+.track{position:relative;padding-top:4px}
+.keo{height:40px;background:var(--panel) center/100% 100% no-repeat;filter:brightness(.8)}
+.track input{position:absolute;inset:4px 0 auto;width:100%;height:40px;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.track::after{content:"";position:absolute;top:-3px;height:54px;width:3px;left:calc(var(--p,1)*100%);transform:translateX(-50%);background:var(--acc);pointer-events:none;border-radius:2px}
+.track:has(:focus-visible){outline:2px solid var(--acc);outline-offset:5px}
+.hours{position:relative;height:22px;margin-top:8px;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+.hours span{position:absolute;transform:translateX(-50%)}
+
+/* tonight */
+.ton{background:var(--panel)}.ton .w{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(28px,6vw,84px);align-items:center;width:min(980px,100% - 40px)}
+.ton .m svg{width:100%}.ton h2{margin-bottom:18px}.ton h2::first-letter{text-transform:uppercase}
+.ton p{font-size:1.2rem;color:var(--mut);max-width:34em}.ton p+p{margin-top:10px}
+.mdark{fill:#2c2a29}.mlit{fill:var(--moon)}
+
+/* the days before */
+#list{display:grid;gap:3px}
+#list button,.axis{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;text-align:left}
+#list b{font-weight:500;font-variant-numeric:tabular-nums}#list b span{color:var(--mut);font-weight:400;display:inline-block;width:2.3em}
+#list img{width:100%;height:36px;object-fit:fill;filter:brightness(.78);transition:filter .2s}
+#list button:hover img,#list button:focus-visible img{filter:brightness(1.12)}
+.axis span{position:relative;height:26px}.axis i{position:absolute;font-style:normal;font-size:14px;color:var(--mut)}
+.none{text-align:center;color:var(--mut)}
+.nightbox{width:min(1080px,calc(100vw - 32px));max-height:calc(100dvh - 32px);border:0;padding:clamp(18px,3vw,36px);background:var(--panel);color:var(--ink);overflow:auto}
+.nightbox::backdrop{background:rgba(0,0,0,.72)}
+.nightbox header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px}
+.nightbox nav{display:flex;gap:18px}.nightbox nav button{min-height:44px}.nightbox nav button:hover:enabled{text-decoration:underline}
+.nightbox p{margin:10px 0 20px;color:var(--mut)}
+.nightbox video{width:100%;aspect-ratio:var(--ar);max-height:70dvh;background:#000;margin-bottom:18px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.two img{width:100%;aspect-ratio:16/9;object-fit:cover}.two figcaption{margin-top:8px;font-size:14px;color:var(--mut)}
+
+/* timelapse and meteors */
+#latest+#nights,#meteors{padding-top:0}
+.film video{width:100%;aspect-ratio:var(--ar);max-height:82svh;background:#000;border-radius:3px}
+.streaks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px 18px}.streaks img{width:100%;border-radius:3px;filter:contrast(1.5) brightness(.75)}
+.streaks figcaption{margin-top:10px;color:var(--mut)}.streaks .none{grid-column:1/-1}
+
+/* photographs and software */
+#photos{padding-top:0}
+.wall{columns:3;column-gap:14px}.wall a{display:block;break-inside:avoid;margin-bottom:14px;position:relative;overflow:hidden;text-decoration:none}
+.wall img{width:100%;background:var(--panel);transition:transform .7s cubic-bezier(.22,1,.36,1)}.wall a:hover img{transform:scale(1.035)}
+.wall span{position:absolute;inset:auto 0 0;padding:44px 16px 12px;font-weight:500;background:linear-gradient(transparent,rgba(14,12,11,.85))}
+.sun{position:relative;overflow:hidden;background:#000}.sun>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;opacity:.42}
+.sun .w{position:relative}.sun .head p,.apps p{color:#d8ccc0}
+.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+.apps a{text-decoration:none;display:grid;gap:10px;justify-items:center;text-align:center;align-content:start}.apps img{width:72px;height:72px}.apps h3{font-size:1.7rem}.apps p{max-width:20em}
+.apps a:hover h3{text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:2px}
+footer{padding:44px 0 60px;color:var(--mut);text-align:center}footer p+p{margin-top:6px}
+
+/* red light: keeps eyes used to the dark */
+.red body::after,.red dialog::after,.red .stage:fullscreen::after{content:"";position:fixed;inset:0;background:#ff2a12;mix-blend-mode:multiply;pointer-events:none;z-index:99}
+.red .shot{filter:brightness(.75)}
+
+@media(max-width:820px){.wall{columns:2}}
+@media(max-width:760px){
+  .top nav{gap:14px;font-size:15px}.top img{height:36px}.hero{min-height:0}#sky{width:calc(100vw - 72px)}.stage{padding:84px 0 88px}
+  .ton .w{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.ton .m{width:140px}.apps{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.hours .odd{display:none}.sw{gap:0 16px;font-size:16px}#list button,.axis{grid-template-columns:58px minmax(0,1fr)}#list img{height:30px}.axis i{font-size:13px}}
+@media(max-width:460px){.wall{columns:1}}
+@media(max-width:480px){.top nav a:last-child{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

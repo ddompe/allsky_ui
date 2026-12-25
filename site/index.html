@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The sky over Escazú</title>
+<meta name="description" content="A live all-sky camera on a roof in Escazú, Costa Rica: the sky now, the last fifteen days, and astrophotography by Diego Dompe.">
+<meta name="theme-color" content="#0e0c0b">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css?v=dev">
+<script>try{if(localStorage.red=='1')document.documentElement.classList.add('red')}catch(e){}</script>
+</head>
+<body>
+<section class="hero" id="live">
+  <header class="top">
+    <a href="#live"><img src="img/logo.png" alt="Diego Dompe Astrophotography"></a>
+    <nav aria-label="Main"><a href="#nights">Nights</a><a href="#meteors">Meteors</a><a href="#photos">Photographs</a><a href="#apps">Software</a></nav>
+  </header>
+  <div class="stage" id="stage"><div id="sky"></div></div>
+  <div class="under">
+    <div class="say"><h1>The sky over Escazú</h1><p id="now">Asking the camera…</p></div>
+    <div id="timeline"></div>
+    <div class="sw">
+      <button type="button" data-k="lines" aria-pressed="true">Constellations</button>
+      <button type="button" data-k="names" aria-pressed="true">Names</button>
+      <button type="button" id="red" aria-pressed="false">Red light</button>
+      <button type="button" id="full">Full screen</button>
+    </div>
+  </div>
+</section>
+
+<section class="sec ton" id="tonight"><div class="w">
+  <div class="m" id="moon"></div>
+  <div><h2 id="dark"></h2><p id="when"></p><p id="planets"></p></div>
+</div></section>
+
+<section class="sec" id="latest" hidden><div class="w">
+  <div class="head"><h2></h2><p>One full day, from sunrise to sunrise, in under a minute.</p></div>
+  <div class="film"></div>
+</div></section>
+
+<section class="sec" id="nights"><div class="w">
+  <div class="head"><h2 id="count">Days and nights</h2><p>Each strip is one day, from sunrise to sunrise. Smooth colour is a clear sky, streaks are clouds, and the white flare is the Sun or the Moon. Open one for its timelapse.</p></div>
+  <div id="list"></div>
+</div></section>
+
+<section class="sec" id="meteors"><div class="w">
+  <div class="head"><h2>Meteors and other streaks</h2><p>Thin lines that show up in one picture and are gone in the next. A short bright one may be a meteor. A long even one is more likely a satellite or a plane.</p></div>
+  <div class="streaks" id="streaks"></div>
+</div></section>
+
+<section class="sec" id="photos"><div class="w wide">
+  <div class="head"><h2>Through the telescope</h2><p>Nebulae, galaxies and the Sun, photographed by Diego. <a href="https://app.astrobin.com/u/ddompe">All of them on AstroBin</a></p></div>
+  <div class="wall" id="wall"></div>
+</div></section>
+
+<section class="sec sun" id="apps"><img src="img/prominence.jpg" alt="" loading="lazy"><div class="w">
+  <div class="head"><h2>Software for people who photograph the sky</h2><p>Free and open source, from <a href="https://skyctl.space/">skyctl.space</a></p></div>
+  <div class="apps" id="software"></div>
+</div></section>
+
+<footer><div class="w">
+  <p id="gear"></p>
+  <p>Pictures by <a href="https://github.com/AllskyTeam/allsky">Allsky</a>. This page is <a href="https://github.com/ddompe/allsky_ui">open source</a>.</p>
+  <p>Escazú, Costa Rica, 9.92° N 84.15° W</p>
+</div></footer>
+
+<dialog class="nightbox" id="night" aria-labelledby="nighthead"></dialog>
+<noscript><p style="padding:20px">This page needs JavaScript. The camera's picture is at <a href="data/live.jpg">data/live.jpg</a>.</p></noscript>
+<script src="site.js?v=dev"></script><script src="catalog.js?v=dev"></script><script src="sky.js?v=dev"></script><script src="page.js?v=dev"></script>
+</body>
+</html>
