@@ -9,6 +9,7 @@ A web page for an [Allsky](https://github.com/AllskyTeam/allsky) camera. It sits
 - A timelapse, keogram and startrails for every day Allsky keeps
 - Streaks found in the night pictures: meteors, satellites and planes
 - A red light mode for eyes that are used to the dark
+- An icon for a phone's home screen, where the page opens like an app: on iPhone, Share, then Add to Home Screen
 - Any sensor shape: a wide picture sits inside the ring, a square one is shown round with the ring close around it
 
 ## Install
@@ -40,7 +41,7 @@ Everything under `site/` is public, `data/` included. `update.py` publishes a sh
 
 ## Make it yours
 
-`site/site.js` holds the place, time zone, lens, photographs and links. The titles and texts are in `site/index.html`.
+`site/site.js` holds the place, time zone, lens, photographs and links. The titles and texts are in `site/index.html`. The name under the home screen icon is there too, and in `site/manifest.json`. The icon is drawn in `site/img/icon-app.svg`, with a simpler one for browser tabs in `icon.svg`; the `icon-*.png` files are made from the first.
 
 The lens numbers say where each direction in the sky lands in the picture. They were fitted to named stars and are good to about two pixels. If Allsky's flip setting or the picture size changes, the page adapts. With another sensor shape or lens, or after turning the camera, they have to be fitted again. Until then a new shape keeps the ring, with the directions of the old fit, and leaves out the stars. To see how a square sensor would look, open the page with `#square` at the end of its address.
 

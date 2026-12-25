@@ -46,7 +46,7 @@ python3 -c 'import PIL' 2>/dev/null || { echo "Python's imaging library is missi
 mkdir -p "${SITE}/data"
 rsync -rt --delete --exclude /data "${HERE}/site/" "${SITE}/"
 # Allsky's web server lets browsers keep files for a year, so every version gets new addresses
-sed -i "s/?v=dev/?v=$(date +%s)/g" "${SITE}/index.html"
+sed -i "s/?v=dev/?v=$(date +%s)/g" "${SITE}/index.html" "${SITE}/manifest.json"
 
 echo "Preparing the last 24 hours and the saved nights. The first time takes a few minutes."
 python3 "${HERE}/bin/update.py" --allsky "${ALLSKY}" --site "${SITE}"

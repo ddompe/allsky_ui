@@ -1,0 +1,13 @@
+{
+  "name": "The sky over Escazú",
+  "short_name": "Escazú Sky",
+  "scope": "/allsky",
+  "display": "standalone",
+  "background_color": "#0e0c0b",
+  "theme_color": "#0e0c0b",
+  "icons": [
+    {"src": "/allsky_ui/img/icon-192.png?v=dev", "sizes": "192x192", "type": "image/png"},
+    {"src": "/allsky_ui/img/icon-512.png?v=dev", "sizes": "512x512", "type": "image/png"},
+    {"src": "/allsky_ui/img/icon-512.png?v=dev", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

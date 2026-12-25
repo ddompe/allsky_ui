@@ -190,6 +190,14 @@ function openNight(d) {
 $('#list').onclick = e => { const b = e.target.closest('[data-n]'); if (b) openNight(b.dataset.n); };
 box.onclick = e => { const g = e.target.closest('[data-go]'); if (g) { const go = g.dataset.go; openNight(NIGHTS[NIGHTS.findIndex(n => n.d == open_) + +go]?.d); ($(`[data-go="${go}"]:enabled`, box) || $('[data-x]', box)).focus(); } else if (e.target == box || e.target.closest('[data-x]')) box.close(); };
 box.onclose = () => { box.innerHTML = ''; }; // stops the video
+// Opened from a phone's home screen there is no Back button, so pictures open in a box that closes
+const app = navigator.standalone || matchMedia('(display-mode: standalone)').matches, photo = $('#picture');
+if (app) document.addEventListener('click', e => {
+  const a = e.target.closest('a[href$=".jpg"]'); if (!a || a.origin != location.origin) return; e.preventDefault();
+  photo.innerHTML = `<header><nav><button type="button">Close</button></nav></header><img src="${a.href}" alt="">`; photo.showModal();
+});
+photo.onclick = e => { if (e.target == photo || e.target.closest('button')) photo.close(); };
+photo.onclose = () => { photo.innerHTML = ''; };
 
 /* ---------- the latest timelapse, and what crossed the sky ---------- */
 function latest(list) {
