@@ -20,7 +20,11 @@ git clone https://github.com/ddompe/allsky_ui.git ~/allsky_ui
 ~/allsky_ui/install.sh
 ```
 
-The page is then at `http://<pi>/allsky_ui/`. To update, run `git pull` in that folder and `install.sh` again. `install.sh --uninstall` removes everything it added. An Allsky upgrade replaces its web folder, so run `install.sh` again after one.
+The page is then at `http://<pi>/allsky_ui/`. To update, run `git pull` in that folder and `install.sh` again. `install.sh --uninstall` removes everything it added.
+
+To make Allsky's own address, `/allsky/`, open this page, run `install.sh --front-page`. Allsky's page is then at `/allsky/classic.php`.
+
+An Allsky upgrade replaces its web folder, so run `install.sh` again after one, with `--front-page` if you use it.
 
 It needs `python3-pil` and `rsync`. The streak search uses Allsky's own Python, which has OpenCV.
 
