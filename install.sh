@@ -2,14 +2,15 @@
 # Put the page on the Pi that runs Allsky, or update it there. Run it from this checkout:
 #
 #   ./install.sh                 install or update, at http://<pi>/allsky_ui/
-#   ./install.sh --front-page    the same, and make /allsky/ open this page too;
-#                                Allsky's own page moves to /allsky/classic.php
+#   ./install.sh --front-page    the same, and show this page at /allsky/ too,
+#                                in place of Allsky's own
 #   ./install.sh --no-cron       install or update without the scheduled jobs
 #   ./install.sh --uninstall     take the page, its data and the jobs away again
 #
 # It adds one folder to Allsky's web root and two lines to this user's crontab.
-# Allsky itself, its settings and the web server are left alone. --front-page renames
-# one file of Allsky's website, and --uninstall puts it back.
+# Allsky itself, its settings and the web server are left alone. --front-page takes
+# one file out of Allsky's website, its index.php, and --uninstall puts it back. The rest of
+# that folder has to stay: Allsky saves its videos, startrails and keograms there.
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -20,6 +21,7 @@ CRON=true
 FRONT=false
 STOCK="${ALLSKY}/html/allsky"
 OURS="allsky_ui front page"
+KEPT="${HERE}/stock-index.php"
 
 without_jobs() { crontab -l 2>/dev/null | grep -vF "${MARK}" || true; }
 
@@ -29,13 +31,13 @@ case "${1:-}" in
 	--front-page) FRONT=true ;;
 	--uninstall)
 		without_jobs | crontab -
-		if grep -qs "${OURS}" "${STOCK}/index.php" && [[ -f "${STOCK}/classic.php" ]]; then
-			mv "${STOCK}/classic.php" "${STOCK}/index.php"
+		if grep -qs "${OURS}" "${STOCK}/index.php" && [[ -f "${KEPT}" ]]; then
+			mv "${KEPT}" "${STOCK}/index.php"
 		fi
 		rm -rf "${SITE}"
 		echo "Removed ${SITE} and its scheduled jobs."
 		exit 0 ;;
-	*) sed -n '2,13p' "$0"; exit 1 ;;
+	*) sed -n '2,14p' "$0"; exit 1 ;;
 esac
 
 [[ -d "${ALLSKY}/html" ]] || { echo "Allsky is not in ${ALLSKY}. Set ALLSKY_HOME to its folder." >&2; exit 1; }
@@ -60,14 +62,17 @@ if ${CRON}; then
 		fi
 	} | crontab -
 fi
-if ${FRONT} && ! grep -qs "${OURS}" "${STOCK}/index.php"; then
-	mv "${STOCK}/index.php" "${STOCK}/classic.php"
+if ${FRONT}; then
+	if [[ -f "${STOCK}/classic.php" ]]; then # where an earlier version of this script kept it
+		mv "${STOCK}/classic.php" "${KEPT}"
+	elif ! grep -qs "${OURS}" "${STOCK}/index.php"; then
+		mv "${STOCK}/index.php" "${KEPT}"
+	fi
 	cat > "${STOCK}/index.php" <<-'EOF'
 	<?php
-	// allsky_ui front page: Allsky's own page is classic.php in this folder
-	header('Cache-Control: no-store');
-	header('Location: ../allsky_ui/', true, 302);
+	// allsky_ui front page. Allsky's own index.php is kept in the allsky_ui checkout.
+	require __DIR__ . '/../allsky_ui/index.php';
 	EOF
-	echo "/allsky/ now opens this page. Allsky's own page is at /allsky/classic.php"
+	echo "/allsky/ now shows this page."
 fi
 echo "Done: http://$(hostname -I 2>/dev/null | awk '{print $1}')/allsky_ui/"

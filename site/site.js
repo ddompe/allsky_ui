@@ -10,7 +10,7 @@
      A different shape means another sensor: the page hides the overlay until this is fitted again. */
   lens: { w: 1920, h: 1080, cx: 920, cy: 513, rot: 191.4, k1: 764, k3: -1.3, mirror: 1, flip: 'horizontal' },
 
-  data: 'data/',                   // written by bin/update.py
+  data: '/allsky_ui/data/',        // written by bin/update.py
   media: '/allsky/',               // Allsky's own website: videos/, keograms/, startrails/
 
   /* file in img/, title, AstroBin id, width, height */

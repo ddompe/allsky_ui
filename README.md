@@ -22,7 +22,7 @@ git clone https://github.com/ddompe/allsky_ui.git ~/allsky_ui
 
 The page is then at `http://<pi>/allsky_ui/`. To update, run `git pull` in that folder and `install.sh` again. `install.sh --uninstall` removes everything it added.
 
-To make Allsky's own address, `/allsky/`, open this page, run `install.sh --front-page`. Allsky's page is then at `/allsky/classic.php`.
+To show this page at Allsky's own address, `/allsky/`, run `install.sh --front-page`. Allsky's `index.php` is then kept in this checkout as `stock-index.php`, and `--uninstall` puts it back. Do not delete the rest of Allsky's `html/allsky` folder: its videos, startrails and keograms are saved there, and this page plays them from there.
 
 An Allsky upgrade replaces its web folder, so run `install.sh` again after one, with `--front-page` if you use it.
 

@@ -208,8 +208,8 @@ function meteors(list) {
 }
 
 /* ---------- things that do not change ---------- */
-$('#wall').innerHTML = S.photos.map(([f, t, id, w, h]) => `<a href="https://app.astrobin.com/i/${id}"><img src="img/${f}.jpg" width="${w}" height="${h}" alt="" loading="lazy"><span>${t}</span></a>`).join('');
-$('#software').innerHTML = S.apps.map(([n, d, u, i]) => `<a href="${u}"><img src="img/${i}.svg" alt=""><h3>${n}</h3><p>${d}</p></a>`).join('');
+$('#wall').innerHTML = S.photos.map(([f, t, id, w, h]) => `<a href="https://app.astrobin.com/i/${id}"><img src="/allsky_ui/img/${f}.jpg" width="${w}" height="${h}" alt="" loading="lazy"><span>${t}</span></a>`).join('');
+$('#software').innerHTML = S.apps.map(([n, d, u, i]) => `<a href="${u}"><img src="/allsky_ui/img/${i}.svg" alt=""><h3>${n}</h3><p>${d}</p></a>`).join('');
 const pic = new Picture($('#sky'));
 $$('[data-k]').forEach(b => b.onclick = () => b.setAttribute('aria-pressed', pic.toggle(b.dataset.k)));
 const root = document.documentElement, red = $('#red'); red.setAttribute('aria-pressed', root.classList.contains('red'));
