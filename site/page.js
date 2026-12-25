@@ -12,6 +12,13 @@ const css = (e, v) => getComputedStyle(e).getPropertyValue(v).trim();
 const load = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
 
 /* ---------- the picture, what is drawn over it, and the horizon around it ---------- */
+// How bright a picture is, 0 to 1. Allsky's night stretch, when it is on, makes the night as bright as the day.
+const glow = im => {
+  const c = document.createElement('canvas'), g = c.getContext('2d', { willReadFrequently: true }); c.width = 32; c.height = 18;
+  g.drawImage(im, 0, 0, 32, 18); const d = g.getImageData(0, 0, 32, 18).data, m = [0, 0, 0];
+  for (let i = 0; i < d.length; i++) if (i % 4 < 3) m[i % 4] += d[i];
+  return Math.max(...m) / (32 * 18 * 255);
+};
 class Picture {
   constructor(el) {
     this.el = el; this.show_ = { lines: true, names: true }; this.t = Date.now();
@@ -56,9 +63,10 @@ class Picture {
   }
   async show(src, t) {
     const turn = this.turn = (this.turn || 0) + 1;
-    try { await load(src); } catch { return false; }
+    let pic; try { pic = await load(src); } catch { return false; }
     if (turn != this.turn) return false; // something newer was asked for meanwhile
-    this.img.src = src; this.t = t; this.el.classList.toggle('dark', sun(t).alt < -9); this.draw(); return true;
+    const night = sun(t).alt < -9, bright = night && glow(pic) > .4;
+    this.img.src = src; this.t = t; this.el.classList.toggle('dark', bright); this.el.classList.toggle('dim', night && !bright); this.draw(); return true;
   }
   draw() {
     const el = this.el, L = this.lens, w = el.clientWidth, h = w * L.h / L.w, k = w / L.w, dpr = Math.min(2, devicePixelRatio || 1), cv = this.canvas; if (!w) return;

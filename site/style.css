@@ -30,6 +30,7 @@ strong{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
 .shot img,.shot canvas{position:absolute;inset:0;width:100%;height:100%}
 .shot img{object-fit:cover}.shot img:not([src]){visibility:hidden}
 .dark .shot img{filter:brightness(.78) contrast(1.65) saturate(.75)} /* lifts the stars out of the sky glow */
+.dim .shot img{filter:brightness(1.5) contrast(1.2)} /* a night picture saved without Allsky's stretch */
 .ring{position:absolute;aspect-ratio:1;max-width:none;transform:translate(-50%,-50%);pointer-events:none;overflow:visible}
 .ring .hz{fill:none;stroke:var(--tick);stroke-width:4}
 .ring path{stroke:var(--tick);stroke-width:3.5}.ring .big{stroke:var(--ink);stroke-width:7}.ring .needle{stroke:var(--acc);stroke-width:12;stroke-linecap:round}

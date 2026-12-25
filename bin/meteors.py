@@ -38,6 +38,19 @@ def read(path):
     return im
 
 
+def lift():
+    """Allsky's own night stretch, 10 at 10%. The limits below were set on pictures that had it."""
+    v = 1 / (1 + np.exp(-10 * (np.arange(256) / 255 - .1)))
+    return np.round((v - v[0]) / (v[-1] - v[0]) * 255).astype(np.uint8)
+
+
+def is_dim(paths):
+    """Were these pictures saved without the stretch? They are then about a third as bright."""
+    some = [read(p) for p in paths[::max(1, len(paths) // 9)]]
+    some = [max(cv2.mean(im)[:3]) / 255 for im in some if im is not None]
+    return bool(some) and float(np.median(some)) < .4
+
+
 def flat(im):
     """Brightness with the sky glow taken out."""
     g = im.max(axis=2).astype(np.float32)
@@ -53,6 +66,7 @@ def stamps(shape):
     m[:170, :430] = 0
     m[h - 120:, :260] = 0
     m[h - 140:, w - 150:] = 0
+    m[:100, w - 400:] = 0
     return m
 
 
@@ -171,11 +185,14 @@ def sun_alt(t, lat, lon, tz):
 def search(pics, where, report):
     """Go through the pictures in order; report(t, path, image, streak) for each that passes."""
     dark = [(t, p) for t, p in pics if sun_alt(t, *where) < -14]
+    curve = lift() if is_dim([p for _, p in dark]) else None
     cache = {}
 
     def get(i):
         if i not in cache:
             im = read(dark[i][1])
+            if im is not None and curve is not None:
+                im = cv2.LUT(im, curve)
             cache[i] = None if im is None else (im, flat(im))
             for old in [j for j in cache if j < i - 4]:
                 del cache[old]
